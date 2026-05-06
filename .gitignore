@@ -62,3 +62,4 @@ docs/_build/
 
 # Claude Code local settings
 .claude/
+claude_resume.sh
