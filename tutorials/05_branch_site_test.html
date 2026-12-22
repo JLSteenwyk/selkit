@@ -17,6 +17,11 @@
       <script src="../_static/documentation_options.js?v=5929fcd5"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>if (location.hostname === 'jlsteenwyk.com') {
+  const tag = document.createElement('script');
+  tag.src = 'https://jlsteenwyk.com/assets/js/analytics.js';
+  document.head.appendChild(tag);
+}</script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -444,23 +449,23 @@ release.</p>
 <span class="kn">from</span><span class="w"> </span><span class="nn">selkit.io.tree</span><span class="w"> </span><span class="kn">import</span> <span class="n">ForegroundSpec</span>
 
 <span class="n">result</span> <span class="o">=</span> <span class="n">codeml_site_models</span><span class="p">(</span>
-    <span class="n">alignment</span><span class="o">=</span><span class="n">Path</span><span class="p">(</span><span class="s2">&quot;alignment.fa&quot;</span><span class="p">),</span>
-    <span class="n">tree</span><span class="o">=</span><span class="n">Path</span><span class="p">(</span><span class="s2">&quot;tree.nwk&quot;</span><span class="p">),</span>
-    <span class="n">output_dir</span><span class="o">=</span><span class="n">Path</span><span class="p">(</span><span class="s2">&quot;results/&quot;</span><span class="p">),</span>
-    <span class="n">models</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;ModelA_null&quot;</span><span class="p">,</span> <span class="s2">&quot;ModelA&quot;</span><span class="p">),</span>
+    <span class="n">alignment</span><span class="o">=</span><span class="n">Path</span><span class="p">(</span><span class="s2">"alignment.fa"</span><span class="p">),</span>
+    <span class="n">tree</span><span class="o">=</span><span class="n">Path</span><span class="p">(</span><span class="s2">"tree.nwk"</span><span class="p">),</span>
+    <span class="n">output_dir</span><span class="o">=</span><span class="n">Path</span><span class="p">(</span><span class="s2">"results/"</span><span class="p">),</span>
+    <span class="n">models</span><span class="o">=</span><span class="p">(</span><span class="s2">"ModelA_null"</span><span class="p">,</span> <span class="s2">"ModelA"</span><span class="p">),</span>
     <span class="c1"># If the tree already has `#1` inline, this argument is optional;</span>
     <span class="c1"># otherwise pass the foreground spec explicitly.</span>
     <span class="n">foreground</span><span class="o">=</span><span class="n">ForegroundSpec</span><span class="p">(</span><span class="n">mrca</span><span class="o">=</span><span class="p">(</span>
-        <span class="s2">&quot;5.colobus_Cgu&amp;Can&quot;</span><span class="p">,</span> <span class="s2">&quot;6.langur_Sen&amp;Sve&quot;</span><span class="p">,</span> <span class="s2">&quot;7.langur_Tob&amp;Tfr&quot;</span><span class="p">,</span>
-        <span class="s2">&quot;8.Douc_langur_Pne&quot;</span><span class="p">,</span> <span class="s2">&quot;9.probiscis_Nla&quot;</span><span class="p">,</span>
+        <span class="s2">"5.colobus_Cgu&amp;Can"</span><span class="p">,</span> <span class="s2">"6.langur_Sen&amp;Sve"</span><span class="p">,</span> <span class="s2">"7.langur_Tob&amp;Tfr"</span><span class="p">,</span>
+        <span class="s2">"8.Douc_langur_Pne"</span><span class="p">,</span> <span class="s2">"9.probiscis_Nla"</span><span class="p">,</span>
     <span class="p">)),</span>
     <span class="n">n_starts</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">threads</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="n">branchsite</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span>
-    <span class="n">l</span> <span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="n">result</span><span class="o">.</span><span class="n">lrts</span> <span class="k">if</span> <span class="n">l</span><span class="o">.</span><span class="n">null</span> <span class="o">==</span> <span class="s2">&quot;ModelA_null&quot;</span> <span class="ow">and</span> <span class="n">l</span><span class="o">.</span><span class="n">alt</span> <span class="o">==</span> <span class="s2">&quot;ModelA&quot;</span>
+    <span class="n">l</span> <span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="n">result</span><span class="o">.</span><span class="n">lrts</span> <span class="k">if</span> <span class="n">l</span><span class="o">.</span><span class="n">null</span> <span class="o">==</span> <span class="s2">"ModelA_null"</span> <span class="ow">and</span> <span class="n">l</span><span class="o">.</span><span class="n">alt</span> <span class="o">==</span> <span class="s2">"ModelA"</span>
 <span class="p">)</span>
-<span class="n">verdict</span> <span class="o">=</span> <span class="s2">&quot;significant&quot;</span> <span class="k">if</span> <span class="n">branchsite</span><span class="o">.</span><span class="n">significant_at_0_05</span> <span class="k">else</span> <span class="s2">&quot;not significant&quot;</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;branch-site test: p = </span><span class="si">{</span><span class="n">branchsite</span><span class="o">.</span><span class="n">p_value</span><span class="si">:</span><span class="s2">.4g</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">verdict</span><span class="si">}</span><span class="s2">)&quot;</span><span class="p">)</span>
+<span class="n">verdict</span> <span class="o">=</span> <span class="s2">"significant"</span> <span class="k">if</span> <span class="n">branchsite</span><span class="o">.</span><span class="n">significant_at_0_05</span> <span class="k">else</span> <span class="s2">"not significant"</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"branch-site test: p = </span><span class="si">{</span><span class="n">branchsite</span><span class="o">.</span><span class="n">p_value</span><span class="si">:</span><span class="s2">.4g</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">verdict</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">result.lrts</span></code> is a list of <code class="docutils literal notranslate"><span class="pre">LRTResult</span></code> objects with the same fields as the

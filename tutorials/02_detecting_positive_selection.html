@@ -17,6 +17,11 @@
       <script src="../_static/documentation_options.js?v=5929fcd5"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script>if (location.hostname === 'jlsteenwyk.com') {
+  const tag = document.createElement('script');
+  tag.src = 'https://jlsteenwyk.com/assets/js/analytics.js';
+  document.head.appendChild(tag);
+}</script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -399,7 +404,7 @@ Red bars are sites with P ≥ 0.95. For this HIV env V3 alignment,
 <section id="step-5-extract-significant-sites">
 <h2>Step 5: Extract significant sites<a class="headerlink" href="#step-5-extract-significant-sites" title="Link to this heading"></a></h2>
 <p>Filter the BEB table to sites above the 0.95 threshold with a single <code class="docutils literal notranslate"><span class="pre">awk</span></code> call:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>awk<span class="w"> </span>-F<span class="s1">&#39;\t&#39;</span><span class="w"> </span><span class="s1">&#39;NR == 1 || $2 &gt;= 0.95&#39;</span><span class="w"> </span>results/beb_M2a.tsv
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>awk<span class="w"> </span>-F<span class="s1">'\t'</span><span class="w"> </span><span class="s1">'NR == 1 || $2 &gt;= 0.95'</span><span class="w"> </span>results/beb_M2a.tsv
 </pre></div>
 </div>
 <p>Output:</p>
@@ -429,15 +434,15 @@ list as a prioritised hypothesis set, not a definitive catalogue.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">selkit</span><span class="w"> </span><span class="kn">import</span> <span class="n">codeml_site_models</span>
 
 <span class="n">result</span> <span class="o">=</span> <span class="n">codeml_site_models</span><span class="p">(</span>
-    <span class="n">alignment</span><span class="o">=</span><span class="s2">&quot;alignment.fa&quot;</span><span class="p">,</span> <span class="n">tree</span><span class="o">=</span><span class="s2">&quot;tree.nwk&quot;</span><span class="p">,</span>
-    <span class="n">output_dir</span><span class="o">=</span><span class="s2">&quot;results/&quot;</span><span class="p">,</span> <span class="n">models</span><span class="o">=</span><span class="p">(</span><span class="s2">&quot;M0&quot;</span><span class="p">,</span> <span class="s2">&quot;M1a&quot;</span><span class="p">,</span> <span class="s2">&quot;M2a&quot;</span><span class="p">),</span>
+    <span class="n">alignment</span><span class="o">=</span><span class="s2">"alignment.fa"</span><span class="p">,</span> <span class="n">tree</span><span class="o">=</span><span class="s2">"tree.nwk"</span><span class="p">,</span>
+    <span class="n">output_dir</span><span class="o">=</span><span class="s2">"results/"</span><span class="p">,</span> <span class="n">models</span><span class="o">=</span><span class="p">(</span><span class="s2">"M0"</span><span class="p">,</span> <span class="s2">"M1a"</span><span class="p">,</span> <span class="s2">"M2a"</span><span class="p">),</span>
     <span class="n">n_starts</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">threads</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
 <span class="p">)</span>
 
-<span class="n">m1a_m2a</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">l</span> <span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="n">result</span><span class="o">.</span><span class="n">lrts</span> <span class="k">if</span> <span class="n">l</span><span class="o">.</span><span class="n">null</span> <span class="o">==</span> <span class="s2">&quot;M1a&quot;</span> <span class="ow">and</span> <span class="n">l</span><span class="o">.</span><span class="n">alt</span> <span class="o">==</span> <span class="s2">&quot;M2a&quot;</span><span class="p">)</span>
+<span class="n">m1a_m2a</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">l</span> <span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="n">result</span><span class="o">.</span><span class="n">lrts</span> <span class="k">if</span> <span class="n">l</span><span class="o">.</span><span class="n">null</span> <span class="o">==</span> <span class="s2">"M1a"</span> <span class="ow">and</span> <span class="n">l</span><span class="o">.</span><span class="n">alt</span> <span class="o">==</span> <span class="s2">"M2a"</span><span class="p">)</span>
 <span class="k">if</span> <span class="n">m1a_m2a</span><span class="o">.</span><span class="n">significant_at_0_05</span><span class="p">:</span>
-    <span class="n">sig_sites</span> <span class="o">=</span> <span class="p">[</span><span class="n">s</span><span class="o">.</span><span class="n">site</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">result</span><span class="o">.</span><span class="n">beb</span><span class="p">[</span><span class="s2">&quot;M2a&quot;</span><span class="p">]</span> <span class="k">if</span> <span class="n">s</span><span class="o">.</span><span class="n">p_positive</span> <span class="o">&gt;=</span> <span class="mf">0.95</span><span class="p">]</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Positive selection detected. Sig sites: </span><span class="si">{</span><span class="n">sig_sites</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+    <span class="n">sig_sites</span> <span class="o">=</span> <span class="p">[</span><span class="n">s</span><span class="o">.</span><span class="n">site</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">result</span><span class="o">.</span><span class="n">beb</span><span class="p">[</span><span class="s2">"M2a"</span><span class="p">]</span> <span class="k">if</span> <span class="n">s</span><span class="o">.</span><span class="n">p_positive</span> <span class="o">&gt;=</span> <span class="mf">0.95</span><span class="p">]</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Positive selection detected. Sig sites: </span><span class="si">{</span><span class="n">sig_sites</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">result.lrts</span></code> is a list of <code class="docutils literal notranslate"><span class="pre">LRTResult</span></code> objects; <code class="docutils literal notranslate"><span class="pre">result.beb</span></code> is a dict keyed
