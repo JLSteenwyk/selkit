@@ -67,6 +67,7 @@ A significant result — by convention p < 0.05 — is taken as evidence for a
 positive-selection site class.
 
 .. figure:: /_static/figures/lrt_decision.png
+   :alt: Decision flow for choosing among the M1a vs M2a, M7 vs M8 and M8a vs M8 likelihood-ratio tests
    :align: center
    :width: 100%
 
@@ -188,6 +189,7 @@ probability that the site falls in the positive-selection class:
 By convention, sites with p_positive ≥ 0.95 are called significant BEB candidates.
 
 .. figure:: /_static/figures/beb_posterior_hiv13s.png
+   :alt: Probability of positive selection at each codon of the 13-taxon HIV envelope alignment
    :align: center
    :width: 100%
 

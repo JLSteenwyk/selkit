@@ -20,6 +20,10 @@ The boundary test is the right choice when the hypothesis is specifically
 positive selection. The M0 comparison is appropriate when any departure (faster
 or slower) is biologically interesting -- e.g., looking for rate relaxation.
 
+.. note::
+
+   This tutorial needs selkit 0.3.0, installed :ref:`from source <install-source>`.
+
 **Dataset:** the same primate lysozyme alignment used in tutorial 05 (19
 sequences, 130 codons). The colobine clade is the foreground; the tree
 distributed with this tutorial carries the ``#1`` label inline.

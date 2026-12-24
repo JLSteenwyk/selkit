@@ -16,6 +16,10 @@ lysozyme gene after its divergence from other primates. The branch leading to
 all colobines is the foreground; every other branch is the background. Zhang
 et al. (2005) introduced the formal branch-site test for this dataset.
 
+.. note::
+
+   This tutorial needs selkit 0.3.0, installed :ref:`from source <install-source>`.
+
 **Dataset:** Yang 1998 / Zhang et al. 2005 primate lysozyme alignment —
 19 sequences, 130 codons. The colobine clade is already labelled ``#1`` in the
 tree file distributed with this tutorial.
@@ -112,7 +116,7 @@ Then fit both models in a single command:
 
 .. code-block:: shell
 
-    selkit codeml site-models \
+    selkit codeml branch-site \
         --alignment alignment.fa \
         --tree tree.nwk \
         --output results/ \
@@ -141,7 +145,7 @@ When the run finishes selkit prints a model-fits table and an LRT table:
 
     ModelA_null ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ done
     ModelA      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ done
-                      selkit codeml site-models
+                      selkit codeml site
     ┏━━━━━━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━┓
     ┃ model       ┃ lnL        ┃ omega (or omega2) ┃ converged ┃
     ┡━━━━━━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━┩

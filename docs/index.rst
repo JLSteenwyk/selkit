@@ -1,9 +1,11 @@
 selkit
 ======
 
-**selkit** is a fast, pure-Python reimplementation of `PAML <http://abacus.gene.ucl.ac.uk/software/paml.html>`_'s selection-analysis workflows (``codeml``, ``yn00``).
+**selkit** is a free, open-source Python reimplementation of the ``codeml`` selection tests in `PAML <https://github.com/abacus-gene/paml>`_. It fits codon models to an alignment and a tree, runs likelihood-ratio tests and reports the probability that each site is under positive selection. It requires Python 3.11 or newer.
 
-v0.1 ships ``codeml`` site models — M0, M1a, M2a, M7, M8, and M8a — with automated likelihood-ratio tests, per-site posterior probabilities of positive selection, multi-start optimisation, model-level parallelism, strict input validation, and reproducible ``run.yaml`` artefacts.
+.. note::
+
+   ``pip install selkit`` currently installs version 0.1.0, which covers the site models and uses the command ``selkit codeml site-models``. Version 0.3.0 is available :ref:`from source <install-source>`. It renames that command to ``selkit codeml site`` and adds the ``branch-site`` and ``branch`` tests.
 
 **Numerical parity with PAML has been verified:** on two corpus cases (HIVenvSweden 4-taxon and 13-taxon subsets from the PAML distribution), selkit matches PAML 4.10.10 at PAML's reported (branch-length, parameter) point to absolute Δ lnL < 10⁻³ for every site model.
 
@@ -41,7 +43,9 @@ Installation
 
 Requires Python 3.11+.
 
-**From source:**
+.. _install-source:
+
+**From source (version 0.3.0):**
 
 .. code-block:: shell
 
@@ -73,8 +77,8 @@ Library usage
             print(f"site {site.site}: P(omega > 1) = {site.p_positive:.3f}")
 
 
-What's in v1
-------------
+What's in version 0.1.0
+-----------------------
 
 Implemented and PAML-validated:
 
@@ -87,17 +91,13 @@ Implemented and PAML-validated:
 - **Outputs:** canonical JSON, per-table TSV, and ``run.yaml`` manifest for full reproducibility.
 - **CLI:** ``selkit validate``, ``selkit codeml site-models``, ``selkit rerun``.
 
-v0.2 adds:
+Added in later source versions:
 
-- **Branch-site Model A and Model A null** (:doc:`tutorials/05_branch_site_test`) — the branch-site test of positive selection. PAML-validated on the lysozyme dataset.
+- **Branch-site test (0.2.0):** Model A and Model A null, checked against PAML on the lysozyme dataset. See :doc:`tutorials/05_branch_site_test`.
+- **Branch models (0.3.0):** two-ratios, N-ratios and free-ratios models. See :doc:`tutorials/06_branch_test`.
+- **Bayes Empirical Bayes (0.3.0):** site probabilities that integrate over uncertainty in the model parameters, for M2a, M8 and Model A.
 
-Deferred to later releases:
-
-- ``yn00`` (pairwise dN/dS).
-- Branch models with multiple ω ratios (Yang 1998 "free-ratios").
-- Per-site BEB posteriors for Model A (which sites on the foreground are positively selected).
-- True BEB (integration over hyperparameters; v0.x uses NEB — posterior at the MLE of hyperparameters).
-
+Not included: ``yn00`` pairwise dN/dS. See the :doc:`change log <change_log/index>` for details.
 
 Citation
 --------

@@ -19,7 +19,12 @@ author = "Jacob L. Steenwyk <jlsteenwyk@gmail.com>"
 
 # -- General configuration ---------------------------------------------------
 
-extensions = ["sphinx.ext.githubpages"]
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import discovery  # noqa: E402
+
+extensions = ["sphinx.ext.githubpages", "discovery"]
+html_baseurl = discovery.BASE
+html_title = discovery.NAME + " documentation"
 
 templates_path = ["_templates"]
 source_suffix = ".rst"
