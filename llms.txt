@@ -1,0 +1,28 @@
+# selkit
+
+> selkit reimplements PAML codeml selection tests in Python. Fit site models to a codon alignment and tree, run likelihood-ratio tests and save the results.
+
+## Documentation
+
+- [selkit — Tests for positive selection in Python](https://jlsteenwyk.com/selkit/): selkit reimplements PAML codeml selection tests in Python. Fit site models to a codon alignment and tree, run likelihood-ratio tests and save the results.
+- [selkit commands: validate, codeml and rerun](https://jlsteenwyk.com/selkit/usage/): Check a codon alignment and tree, fit codeml models, choose a genetic code or foreground clade, and repeat an analysis from its run.yaml file.
+- [Tutorials for detecting positive selection — selkit](https://jlsteenwyk.com/selkit/tutorials/): Work through six tutorials on dN/dS, site models, beta models, batch analysis, the branch-site test and the branch test, with data to download.
+- [Estimate dN/dS with the M0 model — selkit tutorial](https://jlsteenwyk.com/selkit/tutorials/01_first_run.html): Install selkit, validate a 13-taxon HIV envelope alignment and fit the one-ratio M0 model to estimate the average dN/dS (omega) across a gene.
+- [Test for positive selection: M1a vs M2a — selkit](https://jlsteenwyk.com/selkit/tutorials/02_detecting_positive_selection.html): Compare the M1a and M2a site models with a likelihood-ratio test, then use Bayes Empirical Bayes probabilities to find codons under selection.
+- [M7, M8 and M8a models of selection — selkit](https://jlsteenwyk.com/selkit/tutorials/03_beta_models_boundary_test.html): Model dN/dS with a beta distribution using M7 and M8, then use the M8a boundary test to check whether a selected class really exceeds omega = 1.
+- [Test many genes for selection in Python — selkit](https://jlsteenwyk.com/selkit/tutorials/04_library_workflow.html): Loop over hundreds of genes with the selkit Python library, collect structured results and set the vertebrate mitochondrial genetic code.
+- [Branch-site test for positive selection — selkit](https://jlsteenwyk.com/selkit/tutorials/05_branch_site_test.html): Test whether a chosen lineage experienced positive selection at some codons, using Model A and a primate lysozyme alignment with a labeled clade.
+- [Branch test for lineage-specific dN/dS — selkit](https://jlsteenwyk.com/selkit/tutorials/06_branch_test.html): Compare dN/dS on a foreground lineage with the rest of the tree, using the two-ratios model, primate lysozyme data and two likelihood-ratio tests.
+- [selkit Python API reference](https://jlsteenwyk.com/selkit/api/): Call codeml_site_models from Python, then read model fits, likelihood-ratio tests and per-site probabilities from the RunResult object.
+- [How selkit is checked against PAML codeml](https://jlsteenwyk.com/selkit/validation/): See how selkit log-likelihoods are compared with PAML 4.10.10 on two HIV envelope alignments, and which kinds of error the tests can miss.
+- [selkit FAQ — PAML agreement, inputs and models](https://jlsteenwyk.com/selkit/faq/): Does selkit match PAML? Which alignment formats work? How do you label a foreground clade? Find answers about inputs, models and statistics.
+- [About selkit — Design and developers](https://jlsteenwyk.com/selkit/about/): Learn why selkit reimplements PAML's codon-model selection tests as a Python library, how it is organized and who develops it.
+- [selkit release notes](https://jlsteenwyk.com/selkit/change_log/): Follow changes to selkit site, branch and branch-site models, Bayes Empirical Bayes estimates, command names and agreement with PAML.
+- [Tools for a selection analysis pipeline — selkit](https://jlsteenwyk.com/selkit/other_software/): Pair selkit with ClipKIT for alignment trimming, OrthoSNAP or orthofisher for orthologs, and PhyKIT or BioKIT for sequence and tree statistics.
+
+## Software and citation
+
+- [Source code](https://github.com/JLSteenwyk/selkit)
+- [Python package](https://pypi.org/project/selkit/)
+- [PAML 4 paper: Yang (2007), Molecular Biology and Evolution](https://doi.org/10.1093/molbev/msm088)
+- [Software metadata](https://jlsteenwyk.com/selkit/software.jsonld)

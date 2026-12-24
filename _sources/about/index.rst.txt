@@ -49,7 +49,7 @@ The developers
 --------------
 
 selkit is developed and maintained by
-`Jacob L. Steenwyk <https://jlsteenwyk.github.io/>`_
+`Jacob L. Steenwyk <https://jlsteenwyk.com/>`_
 and contributors. It sits alongside the broader jlsteenwyk toolkit family:
 `ClipKIT <https://github.com/JLSteenwyk/ClipKIT>`_ (alignment trimming),
 `PhyKIT <https://github.com/JLSteenwyk/PhyKIT>`_ (phylogenomic utilities),

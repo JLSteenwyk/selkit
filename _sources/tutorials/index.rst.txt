@@ -3,10 +3,11 @@ Tutorials
 
 Worked examples for common selkit workflows. Each tutorial is self-contained: download the toy dataset from the link inside, paste the commands, reproduce the numbers.
 
-All four tutorials use the same HIV envelope V3 alignment from the PAML distribution (``HIVNSsites`` example, Yang *et al.* 2000) — well-studied, small enough to run in minutes, and shows real positive selection.
+Tutorials 01 to 04 use the same HIV envelope V3 alignment from the PAML distribution (``HIVNSsites`` example, Yang *et al.* 2000) — well-studied, small enough to run in minutes, and shows real positive selection.
 
 
 .. figure:: /_static/figures/workflow.png
+   :alt: selkit workflow from a codon alignment and tree through validation and model fitting to likelihood-ratio tests and results files
    :align: center
    :width: 90%
 

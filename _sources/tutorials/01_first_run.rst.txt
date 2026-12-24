@@ -26,7 +26,7 @@ Confirm the install:
 
 .. code-block:: shell
 
-    selkit --version
+    selkit --help
 
 
 Step 2: Download the toy dataset
@@ -79,6 +79,7 @@ name typo, a frame-shifted sequence, an accidental stop codon — the error mess
 names the exact issue before any model is fitted.
 
 .. figure:: /_static/figures/workflow.png
+   :alt: selkit workflow from a codon alignment and tree through validation and model fitting to likelihood-ratio tests and results files
    :align: center
    :width: 90%
 

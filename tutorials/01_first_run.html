@@ -6,12 +6,14 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Your first selkit run: validation + M0 baseline &mdash; selkit  documentation</title>
+<title>Estimate dN/dS with the M0 model — selkit tutorial</title>
+
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=d5a91742" />
 
   
+    <link rel="canonical" href="https://jlsteenwyk.com/selkit/tutorials/01_first_run.html" />
       <script src="../_static/jquery.js?v=5d32c60e"></script>
       <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="../_static/documentation_options.js?v=5929fcd5"></script>
@@ -26,7 +28,28 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Detecting positive selection: the M1a vs M2a test with BEB" href="02_detecting_positive_selection.html" />
-    <link rel="prev" title="Tutorials" href="index.html" /> 
+    <link rel="prev" title="Tutorials" href="index.html" />
+ 
+<link rel="sitemap" type="application/xml" href="../sitemap.xml">
+<link rel="help" type="text/plain" href="../llms.txt" title="selkit documentation index">
+
+
+<meta name="description" content="Install selkit, validate a 13-taxon HIV envelope alignment and fit the one-ratio M0 model to estimate the average dN/dS (omega) across a gene.">
+<meta property="og:description" content="Install selkit, validate a 13-taxon HIV envelope alignment and fit the one-ratio M0 model to estimate the average dN/dS (omega) across a gene.">
+
+<meta property="og:title" content="Estimate dN/dS with the M0 model — selkit tutorial">
+<meta property="og:site_name" content="selkit">
+<meta property="og:url" content="https://jlsteenwyk.com/selkit/tutorials/01_first_run.html">
+<meta property="og:type" content="article">
+
+<meta property="og:image" content="https://jlsteenwyk.com/selkit/_static/figures/workflow.png">
+<meta property="og:image:alt" content="selkit workflow from a codon alignment and tree to model fits, likelihood-ratio tests and results files">
+
+<meta name="twitter:card" content="summary">
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "about": {"@id": "https://jlsteenwyk.com/selkit/#software", "name": "selkit", "url": "https://jlsteenwyk.com/selkit/"}, "description": "Install selkit, validate a 13-taxon HIV envelope alignment and fit the one-ratio M0 model to estimate the average dN/dS (omega) across a gene.", "headline": "Estimate dN/dS with the M0 model \u2014 selkit tutorial", "inLanguage": "en", "isPartOf": {"@type": "WebSite", "name": "selkit documentation", "url": "https://jlsteenwyk.com/selkit/"}, "url": "https://jlsteenwyk.com/selkit/tutorials/01_first_run.html"}</script>
+
+
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -187,12 +210,42 @@
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../change_log/index.html">Change log</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../faq/index.html">Frequently asked questions</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="../faq/index.html#general">General</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../faq/index.html#inputs">Inputs</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../faq/index.html#models-and-statistics">Models and statistics</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../faq/index.html#performance">Performance</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../faq/index.html#output">Output</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../faq/index.html#development">Development</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../faq/index.html#general">General</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../faq/index.html#does-selkit-give-the-same-answers-as-paml">Does selkit give the same answers as PAML?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../faq/index.html#why-python-and-not-just-use-paml-directly">Why Python and not just use PAML directly?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../faq/index.html#does-selkit-replace-paml">Does selkit replace PAML?</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../faq/index.html#inputs">Inputs</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../faq/index.html#what-alignment-formats-are-accepted">What alignment formats are accepted?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../faq/index.html#a-universally-shared-terminal-stop-codon-column-is-stripped-why">A universally-shared terminal stop codon column is stripped — why?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../faq/index.html#what-about-mid-sequence-stop-codons">What about mid-sequence stop codons?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../faq/index.html#my-taxon-names-don-t-match-between-alignment-and-tree">My taxon names don’t match between alignment and tree.</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../faq/index.html#how-do-i-label-a-foreground-clade">How do I label a foreground clade?</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../faq/index.html#models-and-statistics">Models and statistics</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../faq/index.html#which-lrts-does-selkit-compute">Which LRTs does selkit compute?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../faq/index.html#what-is-beb-what-is-neb-which-does-selkit-give-me">What is BEB? What is NEB? Which does selkit give me?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../faq/index.html#why-does-omega2-come-out-slightly-different-from-paml">Why does omega2 come out slightly different from PAML?</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../faq/index.html#performance">Performance</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../faq/index.html#is-selkit-fast-enough-for-production">Is selkit fast enough for production?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../faq/index.html#what-s-the-memory-footprint">What’s the memory footprint?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../faq/index.html#can-i-run-it-on-a-cluster">Can I run it on a cluster?</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../faq/index.html#output">Output</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../faq/index.html#why-does-my-lrt-show-delta-lnl-10-5-when-the-lnl-diff-is-5-25">Why does my LRT show <code class="docutils literal notranslate"><span class="pre">delta_lnL</span> <span class="pre">=</span> <span class="pre">10.5</span></code> when the lnL diff is 5.25?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../faq/index.html#can-i-get-a-labelled-newick-back">Can I get a labelled Newick back?</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../faq/index.html#development">Development</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../faq/index.html#how-do-i-run-the-tests">How do I run the tests?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../faq/index.html#how-do-i-cut-a-release">How do I cut a release?</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../other_software/index.html">Other software</a><ul>
@@ -248,7 +301,7 @@ single signal of purifying, neutral, or positive selection averaged over all sit
 </pre></div>
 </div>
 <p>Confirm the install:</p>
-<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>selkit<span class="w"> </span>--version
+<div class="highlight-shell notranslate"><div class="highlight"><pre><span></span>selkit<span class="w"> </span>--help
 </pre></div>
 </div>
 </section>
@@ -293,7 +346,7 @@ it composable in shell pipelines and CI. If your alignment has a problem — a t
 name typo, a frame-shifted sequence, an accidental stop codon — the error message
 names the exact issue before any model is fitted.</p>
 <figure class="align-center" id="id1">
-<a class="reference internal image-reference" href="../_images/workflow.png"><img alt="../_images/workflow.png" src="../_images/workflow.png" style="width: 90%;" />
+<a class="reference internal image-reference" href="../_images/workflow.png"><img alt="selkit workflow from a codon alignment and tree through validation and model fitting to likelihood-ratio tests and results files" src="../_images/workflow.png" style="width: 90%;" />
 </a>
 <figcaption>
 <p><span class="caption-text">selkit pipeline: inputs → validate → fit → outputs.</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>

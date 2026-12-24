@@ -5,12 +5,15 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Index &mdash; selkit  documentation</title>
+
+  <title>Index &mdash; selkit documentation</title>
+
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/custom.css?v=d5a91742" />
 
   
+    <link rel="canonical" href="https://jlsteenwyk.com/selkit/genindex.html" />
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
       <script src="_static/documentation_options.js?v=5929fcd5"></script>
@@ -23,7 +26,14 @@
 }</script>
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="#" />
-    <link rel="search" title="Search" href="search.html" /> 
+    <link rel="search" title="Search" href="search.html" />
+ 
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
+<link rel="help" type="text/plain" href="llms.txt" title="selkit documentation index">
+
+<meta name="robots" content="noindex,follow">
+
+
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -184,12 +194,42 @@
 </li>
 <li class="toctree-l1"><a class="reference internal" href="change_log/index.html">Change log</a></li>
 <li class="toctree-l1"><a class="reference internal" href="faq/index.html">Frequently asked questions</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="faq/index.html#general">General</a></li>
-<li class="toctree-l2"><a class="reference internal" href="faq/index.html#inputs">Inputs</a></li>
-<li class="toctree-l2"><a class="reference internal" href="faq/index.html#models-and-statistics">Models and statistics</a></li>
-<li class="toctree-l2"><a class="reference internal" href="faq/index.html#performance">Performance</a></li>
-<li class="toctree-l2"><a class="reference internal" href="faq/index.html#output">Output</a></li>
-<li class="toctree-l2"><a class="reference internal" href="faq/index.html#development">Development</a></li>
+<li class="toctree-l2"><a class="reference internal" href="faq/index.html#general">General</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="faq/index.html#does-selkit-give-the-same-answers-as-paml">Does selkit give the same answers as PAML?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="faq/index.html#why-python-and-not-just-use-paml-directly">Why Python and not just use PAML directly?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="faq/index.html#does-selkit-replace-paml">Does selkit replace PAML?</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="faq/index.html#inputs">Inputs</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="faq/index.html#what-alignment-formats-are-accepted">What alignment formats are accepted?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="faq/index.html#a-universally-shared-terminal-stop-codon-column-is-stripped-why">A universally-shared terminal stop codon column is stripped — why?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="faq/index.html#what-about-mid-sequence-stop-codons">What about mid-sequence stop codons?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="faq/index.html#my-taxon-names-don-t-match-between-alignment-and-tree">My taxon names don’t match between alignment and tree.</a></li>
+<li class="toctree-l3"><a class="reference internal" href="faq/index.html#how-do-i-label-a-foreground-clade">How do I label a foreground clade?</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="faq/index.html#models-and-statistics">Models and statistics</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="faq/index.html#which-lrts-does-selkit-compute">Which LRTs does selkit compute?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="faq/index.html#what-is-beb-what-is-neb-which-does-selkit-give-me">What is BEB? What is NEB? Which does selkit give me?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="faq/index.html#why-does-omega2-come-out-slightly-different-from-paml">Why does omega2 come out slightly different from PAML?</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="faq/index.html#performance">Performance</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="faq/index.html#is-selkit-fast-enough-for-production">Is selkit fast enough for production?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="faq/index.html#what-s-the-memory-footprint">What’s the memory footprint?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="faq/index.html#can-i-run-it-on-a-cluster">Can I run it on a cluster?</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="faq/index.html#output">Output</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="faq/index.html#why-does-my-lrt-show-delta-lnl-10-5-when-the-lnl-diff-is-5-25">Why does my LRT show <code class="docutils literal notranslate"><span class="pre">delta_lnL</span> <span class="pre">=</span> <span class="pre">10.5</span></code> when the lnL diff is 5.25?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="faq/index.html#can-i-get-a-labelled-newick-back">Can I get a labelled Newick back?</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="faq/index.html#development">Development</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="faq/index.html#how-do-i-run-the-tests">How do I run the tests?</a></li>
+<li class="toctree-l3"><a class="reference internal" href="faq/index.html#how-do-i-cut-a-release">How do I cut a release?</a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="other_software/index.html">Other software</a><ul>

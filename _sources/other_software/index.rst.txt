@@ -1,7 +1,7 @@
 Other software
 ==============
 
-selkit is part of a family of bioinformatics tools developed and maintained by `Jacob L. Steenwyk <https://jlsteenwyk.github.io/>`_ and contributors. Each addresses a different stage of the sequence-analysis pipeline.
+selkit is part of a family of bioinformatics tools developed and maintained by `Jacob L. Steenwyk <https://jlsteenwyk.com/>`_ and contributors. Each addresses a different stage of the sequence-analysis pipeline.
 
 
 `ClipKIT <https://github.com/JLSteenwyk/ClipKIT>`_

@@ -20,6 +20,7 @@ and 02 (91 codons, 13 sequences).
    it just be ω = 1 (neutral) with sampling noise?
 
 .. figure:: /_static/figures/lrt_decision.png
+   :alt: Decision flow for choosing among the M1a vs M2a, M7 vs M8 and M8a vs M8 likelihood-ratio tests
    :align: center
    :width: 100%
 
